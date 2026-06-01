@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SignalForge AI</title>
+    <meta name="description" content="AI launch intelligence cockpit for product teams.">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="SignalForge AI home">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <span>SignalForge AI</span>
+      </a>
+      <nav class="topnav" aria-label="Product navigation">
+        <a href="./docs/product-spec.md">Spec</a>
+        <a href="./docs/architecture.md">Architecture</a>
+        <span class="status-pill">Local model online</span>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <section class="input-panel" aria-label="Signal input studio">
+        <div class="panel-heading">
+          <p>Launch Intelligence</p>
+          <h1>Signal cockpit</h1>
+        </div>
+
+        <label class="field">
+          <span>Scenario</span>
+          <select id="sampleSelect" aria-label="Sample scenario"></select>
+        </label>
+
+        <label class="field field--textarea">
+          <span>Signals</span>
+          <textarea id="signalInput" rows="12" spellcheck="true"></textarea>
+        </label>
+
+        <div class="control-stack" aria-label="Model controls">
+          <label>
+            <span>Market pressure <strong id="pressureValue">68</strong></span>
+            <input id="pressureRange" type="range" min="0" max="100" value="68">
+          </label>
+          <label>
+            <span>Model strictness <strong id="strictnessValue">62</strong></span>
+            <input id="strictnessRange" type="range" min="0" max="100" value="62">
+          </label>
+          <label>
+            <span>Risk tolerance <strong id="toleranceValue">42</strong></span>
+            <input id="toleranceRange" type="range" min="0" max="100" value="42">
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="analyzeButton" class="button button--primary" type="button">
+            <span aria-hidden="true">◆</span>
+            Analyze
+          </button>
+          <button id="exportButton" class="button" type="button">
+            <span aria-hidden="true">↓</span>
+            Export JSON
+          </button>
+        </div>
+
+        <figure class="signal-map">
+          <img src="./assets/signal-map.png" alt="Abstract product signal map with connected launch insights">
+        </figure>
+      </section>
+
+      <section class="insights" aria-label="Analysis results">
+        <div class="score-grid">
+          <article>
+            <span>Readiness</span>
+            <strong id="readinessScore">0</strong>
+            <small>Launch score</small>
+          </article>
+          <article>
+            <span>Confidence</span>
+            <strong id="confidenceScore">0%</strong>
+            <small>Evidence fit</small>
+          </article>
+          <article>
+            <span>Sentiment</span>
+            <strong id="sentimentScore">0</strong>
+            <small>Signal tone</small>
+          </article>
+          <article>
+            <span>Run ID</span>
+            <strong id="analysisId">sf-00000000</strong>
+            <small>Export key</small>
+          </article>
+        </div>
+
+        <div class="insight-grid">
+          <section class="brief-panel" aria-label="Executive brief">
+            <div class="section-title">
+              <p>Executive Brief</p>
+              <h2>Launch posture</h2>
+            </div>
+            <ol id="briefList" class="brief-list"></ol>
+          </section>
+
+          <section class="visual-panel" aria-label="Theme radar">
+            <div class="section-title">
+              <p>Signal Shape</p>
+              <h2>Theme radar</h2>
+            </div>
+            <canvas id="themeCanvas" width="480" height="320"></canvas>
+            <ul id="themeLegend" class="legend"></ul>
+          </section>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Analysis views">
+          <button class="is-active" type="button" role="tab" aria-selected="true" data-tab="opportunities">Opportunities</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="risks">Risks</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="roadmap">Roadmap</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="evidence">Evidence</button>
+        </div>
+
+        <section data-panel="opportunities" class="tab-panel">
+          <div id="opportunityList" class="result-list"></div>
+        </section>
+
+        <section data-panel="risks" class="tab-panel" hidden>
+          <div class="risk-layout">
+            <canvas id="riskCanvas" width="460" height="260"></canvas>
+            <div id="riskList" class="risk-list"></div>
+          </div>
+        </section>
+
+        <section data-panel="roadmap" class="tab-panel" hidden>
+          <ol id="roadmapList" class="roadmap-list"></ol>
+        </section>
+
+        <section data-panel="evidence" class="tab-panel" hidden>
+          <ul id="evidenceList" class="evidence-list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>
